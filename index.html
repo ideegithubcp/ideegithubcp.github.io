@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ideegithubcp — Projects</title>
+  <style>
+    :root {
+      --bg: #0b0c10;
+      --surface: #12141a;
+      --surface2: #1a1d27;
+      --border: #1e2130;
+      --accent: #f2c94c;
+      --accent-dim: #b8962e;
+      --text: #e2e4ed;
+      --muted: #4a5168;
+      --muted2: #6b7492;
+      --radius: 4px;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f5f4f0;
+        --surface: #ffffff;
+        --surface2: #eceae4;
+        --border: #d8d5cc;
+        --accent: #c9960a;
+        --accent-dim: #a07608;
+        --text: #1a1b22;
+        --muted: #8a8a8a;
+        --muted2: #6a6a6a;
+      }
+    }
+    :root[data-theme="light"] {
+      --bg: #f5f4f0;
+      --surface: #ffffff;
+      --surface2: #eceae4;
+      --border: #d8d5cc;
+      --accent: #c9960a;
+      --accent-dim: #a07608;
+      --text: #1a1b22;
+      --muted: #8a8a8a;
+      --muted2: #6a6a6a;
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b0c10;
+      --surface: #12141a;
+      --surface2: #1a1d27;
+      --border: #1e2130;
+      --accent: #f2c94c;
+      --accent-dim: #b8962e;
+      --text: #e2e4ed;
+      --muted: #4a5168;
+      --muted2: #6b7492;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    /* Header */
+    .site-header {
+      border-bottom: 1px solid var(--border);
+      padding: 28px 32px 24px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .identity { display: flex; flex-direction: column; gap: 4px; }
+    .handle {
+      font-family: ui-monospace, 'Cascadia Code', 'Fira Code', monospace;
+      font-size: 0.72rem;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .site-title {
+      font-family: ui-monospace, 'Cascadia Code', 'Fira Code', monospace;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+    .site-subtitle {
+      font-size: 0.82rem;
+      color: var(--muted2);
+      margin-top: 2px;
+    }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .project-count {
+      font-family: ui-monospace, 'Cascadia Code', monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .theme-btn {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--muted2);
+      padding: 6px 10px;
+      border-radius: var(--radius);
+      cursor: pointer;
+      font-size: 0.8rem;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .theme-btn:hover { color: var(--text); border-color: var(--muted); }
+
+    /* Main */
+    main { max-width: 900px; margin: 0 auto; padding: 0 32px 80px; }
+
+    /* Section label */
+    .section-label {
+      font-family: ui-monospace, 'Cascadia Code', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 28px 0 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Project rows */
+    .project-list { display: flex; flex-direction: column; }
+
+    .project-row {
+      display: grid;
+      grid-template-columns: 3px 1fr auto;
+      gap: 0 20px;
+      align-items: center;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--border);
+      text-decoration: none;
+      color: inherit;
+      transition: background 0.15s;
+      position: relative;
+    }
+    .project-row::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      left: -32px;
+      right: -32px;
+      background: var(--surface);
+      opacity: 0;
+      transition: opacity 0.15s;
+      pointer-events: none;
+    }
+    .project-row:hover::before { opacity: 1; }
+    .project-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .project-accent-bar {
+      width: 3px;
+      height: 40px;
+      border-radius: 2px;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .project-info { position: relative; z-index: 1; }
+    .project-top { display: flex; align-items: baseline; gap: 10px; margin-bottom: 4px; flex-wrap: wrap; }
+    .project-name {
+      font-family: ui-monospace, 'Cascadia Code', 'Fira Code', monospace;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .project-status {
+      font-size: 0.67rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 2px;
+      font-weight: 600;
+    }
+    .status-live { background: #0d2e1a; color: #4ade80; }
+    .status-live::before { content: '● '; font-size: 0.5rem; vertical-align: middle; }
+    .project-description { font-size: 0.85rem; color: var(--muted2); line-height: 1.4; }
+    .project-tags { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+    .tag {
+      font-size: 0.68rem;
+      color: var(--muted);
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 2px;
+      font-family: ui-monospace, monospace;
+      letter-spacing: 0.04em;
+    }
+
+    .project-open {
+      font-family: ui-monospace, 'Cascadia Code', monospace;
+      font-size: 0.78rem;
+      color: var(--accent-dim);
+      white-space: nowrap;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      transition: color 0.15s, gap 0.15s;
+    }
+    .project-row:hover .project-open {
+      color: var(--accent);
+      gap: 8px;
+    }
+    .project-open .arrow { font-size: 0.9rem; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 20px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-family: ui-monospace, monospace;
+    }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--accent); }
+
+    @media (max-width: 600px) {
+      .site-header { padding: 20px 16px 18px; }
+      main { padding: 0 16px 60px; }
+      footer { padding: 16px; flex-direction: column; gap: 8px; text-align: center; }
+      .project-row { grid-template-columns: 3px 1fr; }
+      .project-open { display: none; }
+      .project-row::after {
+        content: 'Open →';
+        font-family: ui-monospace, monospace;
+        font-size: 0.75rem;
+        color: var(--accent-dim);
+        grid-column: 2;
+        margin-top: 6px;
+      }
+      .project-row { grid-template-rows: auto auto; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="identity">
+    <div class="handle">github.com / ideegithubcp</div>
+    <div class="site-title">Projects</div>
+    <div class="site-subtitle">A collection of web apps &amp; tools</div>
+  </div>
+  <div class="header-right">
+    <span class="project-count">5 projects</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Toggle theme">◑</button>
+  </div>
+</header>
+
+<main>
+  <div class="section-label">Active</div>
+
+  <div class="project-list">
+
+    <a class="project-row" href="https://plantid-mu7j.onrender.com" target="_blank" rel="noopener">
+      <div class="project-accent-bar" style="background:#4ade80"></div>
+      <div class="project-info">
+        <div class="project-top">
+          <span class="project-name">PlantID</span>
+          <span class="project-status status-live">live</span>
+        </div>
+        <div class="project-description">AI-powered plant identification — upload photos and get species, care tips, and lookalike warnings. Free by default, Claude on demand.</div>
+        <div class="project-tags">
+          <span class="tag">Node.js</span>
+          <span class="tag">PlantNet</span>
+          <span class="tag">Claude</span>
+          <span class="tag">Render</span>
+        </div>
+      </div>
+      <div class="project-open">Open <span class="arrow">→</span></div>
+    </a>
+
+    <a class="project-row" href="https://ideegithubcp.github.io/Claudier/" target="_blank" rel="noopener">
+      <div class="project-accent-bar" style="background:#60a5fa"></div>
+      <div class="project-info">
+        <div class="project-top">
+          <span class="project-name">SwipeRight</span>
+          <span class="project-status status-live">live</span>
+        </div>
+        <div class="project-description">Credit card optimizer — find the best card in your wallet for any purchase at any merchant, instantly. Offline-capable PWA.</div>
+        <div class="project-tags">
+          <span class="tag">PWA</span>
+          <span class="tag">Offline</span>
+          <span class="tag">GitHub Pages</span>
+        </div>
+      </div>
+      <div class="project-open">Open <span class="arrow">→</span></div>
+    </a>
+
+    <a class="project-row" href="https://ideegithubcp.github.io/BoredGames/" target="_blank" rel="noopener">
+      <div class="project-accent-bar" style="background:#e94560"></div>
+      <div class="project-info">
+        <div class="project-top">
+          <span class="project-name">BoredGames</span>
+          <span class="project-status status-live">live</span>
+        </div>
+        <div class="project-description">Party games for groups — Charades, Imposter, Truth or Dare, Trivia, and more. No install, no login, just play.</div>
+        <div class="project-tags">
+          <span class="tag">PWA</span>
+          <span class="tag">Multiplayer</span>
+          <span class="tag">GitHub Pages</span>
+        </div>
+      </div>
+      <div class="project-open">Open <span class="arrow">→</span></div>
+    </a>
+
+    <a class="project-row" href="https://ideegithubcp.github.io/panam/" target="_blank" rel="noopener">
+      <div class="project-accent-bar" style="background:#a78bfa"></div>
+      <div class="project-info">
+        <div class="project-top">
+          <span class="project-name">Panam</span>
+          <span class="project-status status-live">live</span>
+        </div>
+        <div class="project-description">A web app hosted on GitHub Pages.</div>
+        <div class="project-tags">
+          <span class="tag">GitHub Pages</span>
+        </div>
+      </div>
+      <div class="project-open">Open <span class="arrow">→</span></div>
+    </a>
+
+    <a class="project-row" href="https://ideegithubcp.github.io/SubTrack/" target="_blank" rel="noopener">
+      <div class="project-accent-bar" style="background:#fb923c"></div>
+      <div class="project-info">
+        <div class="project-top">
+          <span class="project-name">SubTrack</span>
+          <span class="project-status status-live">live</span>
+        </div>
+        <div class="project-description">Subscription tracker — keep tabs on recurring costs, renewal dates, and monthly spend in one place.</div>
+        <div class="project-tags">
+          <span class="tag">GitHub Pages</span>
+        </div>
+      </div>
+      <div class="project-open">Open <span class="arrow">→</span></div>
+    </a>
+
+  </div>
+</main>
+
+<footer>
+  <span>ideegithubcp</span>
+  <a href="https://github.com/ideegithubcp" target="_blank" rel="noopener">github.com/ideegithubcp</a>
+</footer>
+
+<script>
+  function toggleTheme() {
+    const root = document.documentElement;
+    const current = root.getAttribute('data-theme');
+    root.setAttribute('data-theme', current === 'dark' ? 'light' : 'dark');
+  }
+</script>
+</body>
+</html>
